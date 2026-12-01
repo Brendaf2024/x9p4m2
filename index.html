@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Christmas Tracking Dashboard </title>
+  <title> Christmas Gift Tracker </title>
   <style>
     :root {
       --bg: #f5efe6;
@@ -169,7 +169,7 @@
     /* KPI Bento Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 22px;
     }
@@ -667,9 +667,47 @@
         width: 100%;
       }
     }
+  
+    /* Christmas workshop theme */
+    :root{--bg:#103d30;--surface:#fffdf5;--surface-soft:#f7f0df;--text:#173b2d;--muted:#52675b;--border:#e2d4b7;--border-strong:#c5a66b;--crimson:#a81930;--crimson-dark:#780d23;--pine:#176044;--pine-soft:#e0f1e5;--gold:#95600c;--gold-soft:#fff0c4;--plum:#a81930;--plum-soft:#fce5e8;--shadow:0 12px 30px -12px #031e18aa}
+    body{background-color:#103d30;background-image:radial-gradient(ellipse at 50% 0%,#28634b 0%,transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 130 130'%3E%3Cg stroke='%23ffffff' stroke-opacity='.12' fill='none' stroke-width='1.2'%3E%3Cpath d='M20 8v24M8 20h24M12 12l16 16M28 12L12 28M95 75v20M85 85h20M88 78l14 14M102 78L88 92'/%3E%3C/g%3E%3Ccircle cx='65' cy='45' r='1.5' fill='%23f9d98a' opacity='.5'/%3E%3C/svg%3E");padding-top:28px}
+    .app{max-width:1160px;position:relative;z-index:1}
+    .garland{height:36px;background:none;box-shadow:none;display:flex;justify-content:space-around;align-items:flex-start;border-top:2px solid #789b70;margin:0 12px 4px;border-radius:50% 50% 0 0}
+    .garland i{display:block;width:12px;height:20px;border-radius:5px 5px 50% 50%;background:var(--bulb);box-shadow:0 0 14px var(--bulb);position:relative;animation:twinkle 3s ease-in-out infinite alternate;animation-delay:var(--delay)}
+    .garland i:before{content:'';position:absolute;top:-4px;left:2px;width:8px;height:6px;background:#284b35;border-radius:2px}
+    @keyframes twinkle{from{opacity:.65}to{opacity:1;box-shadow:0 0 20px var(--bulb)}}
+    .topbar{background:linear-gradient(115deg,#891027,#b82338 56%,#781025);border:2px solid #e8c579;color:#fff8e7;padding:28px 25px;box-shadow:0 12px 30px #061f1966;isolation:isolate}
+    .topbar:after{content:'❄';font-size:150px;line-height:1;right:10px;top:-22px;color:#ffffff10;z-index:-1}
+    .brand-mark{background:#fff4d4;color:#a81930;border:2px solid #e8c579;width:65px;height:65px;border-radius:50%;font-size:34px;box-shadow:0 4px 0 #630a20}
+    .brand-kicker{background:#ffffff20;color:#ffe4a0;letter-spacing:.16em}
+    .brand h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.65rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0}
+    .brand p{color:#ffe5d6}.topbar .btn-ghost{background:#fff5dc;color:#86132a;border-color:#e8c579}.topbar .btn-ghost:hover{background:#fff}
+    .holiday-progress{background:#fff8e8;border:1px solid #d9b66b;border-radius:15px;padding:14px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+    .holiday-progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.88rem;font-weight:800;margin-bottom:8px}.holiday-meter{height:12px;border-radius:30px;background:#e8dec7;overflow:hidden}.holiday-meter span{display:block;width:0;height:100%;background:repeating-linear-gradient(135deg,#a81930 0 12px,#fff8e8 12px 20px,#176044 20px 32px,#fff8e8 32px 40px);border-radius:30px;transition:width .4s ease}
+    .kpi-card{border:1px solid #e6c57f;border-top:5px solid #a81930;position:relative;overflow:hidden;background:linear-gradient(145deg,#fffdf5,#fff3d9)}.kpi-card:nth-child(even){border-top-color:#176044}.kpi-card:nth-child(5){border-top-color:#c5973b}.kpi-card:after{content:'✦';position:absolute;right:7px;bottom:-18px;font-size:72px;color:#bc923215;pointer-events:none}.kpi-pill-icon{font-size:19px}.kpi-val{color:#173b2d}
+    .panel{border:2px solid #d9b66b;background:var(--surface);position:relative}.panel-title{font-family:Georgia,serif;font-size:1.35rem;color:#8b1429;border-bottom:2px dotted #d9b66b}.panel-title:before{content:'🎄';font-size:22px}.panel-title>.icon{display:none}
+    .btn-submit{background:linear-gradient(135deg,#a81930,#781025);border:1px solid #e6c57f;box-shadow:0 5px 0 #630a20;margin-bottom:4px}.btn-submit:hover{background:#bd233a}.filter-bar{background:#e8d4aa;padding:8px;border-radius:14px;box-shadow:var(--shadow)}
+    .gift-card{border:1px solid #d9b66b;border-left:6px solid #a81930;background:linear-gradient(120deg,#fffdf5,#fff9ea)}.gift-card:nth-child(even){border-left-color:#176044}.gift-card.is-wrapped{border-left-color:#b98d36;background:linear-gradient(120deg,#fffdf5,#e8f4e5)}.gift-name:before{content:'🎁';margin-right:7px}.gift-card.is-wrapped .gift-name:before{content:'🎀'}.gift-meta:before{content:'To: ';color:#95600c}.status-footer{border-top-color:#d9b66b}.empty{background:#fff8e8;border:2px dashed #d9b66b}.empty:before{content:'🎄 🎁 🎄';display:block;font-size:36px;margin-bottom:12px}.holiday-footer{text-align:center;color:#f8e5b5;margin:28px 0 0;font-family:Georgia,serif;letter-spacing:.07em;font-size:1rem}
+    .snow-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow-layer span{position:absolute;top:-30px;color:#fff;opacity:.6;animation:snowfall var(--speed) linear infinite;animation-delay:var(--delay);left:var(--left);font-size:var(--size)}@keyframes snowfall{to{transform:translate(55px,110vh) rotate(180deg)}}
+    .snow-toggle{position:fixed;bottom:16px;right:16px;z-index:3;background:#fff4d4;color:#173b2d;padding:8px 12px;border:1px solid #d9b66b;border-radius:20px;font-weight:700;box-shadow:var(--shadow)}body.snow-off .snow-layer{display:none}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow-layer{display:none}}
+    @media(max-width:560px){.topbar{padding:18px 14px}.brand-mark{width:48px;height:48px;font-size:25px;flex-shrink:0}.brand{gap:9px}.garland i:nth-child(even){display:none}.holiday-progress-head{font-size:.77rem}.filter-bar{padding:7px}.snow-toggle{bottom:8px;right:8px}}
+
+
+    .recipient-chart{background:#fff8e8;border:1px solid #d9b66b;border-radius:18px;padding:20px;margin-bottom:22px;box-shadow:var(--shadow)}
+    .recipient-chart h2{font-family:Georgia,serif;color:#8b1429;font-size:1.35rem;margin-bottom:4px}
+    .chart-description{color:var(--muted);font-size:.82rem;margin-bottom:15px}
+    .chart-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.76rem;font-weight:700;margin-bottom:16px}
+    .chart-legend span{display:inline-flex;align-items:center;gap:5px}.chart-legend i{width:11px;height:11px;border-radius:3px;background:var(--stage-color)}
+    .recipient-row{display:grid;grid-template-columns:85px minmax(0,1fr) 38px;align-items:center;gap:10px;margin:12px 0;font-size:.9rem;font-weight:800}
+    .recipient-track{display:flex;height:32px;background:#eee3ce;border-radius:7px;overflow:hidden}.recipient-segment{display:flex;align-items:center;justify-content:center;color:white;background:var(--stage-color);font-size:.78rem;min-width:0;overflow:hidden;white-space:nowrap;transition:width .25s ease}.recipient-total{text-align:right;font-variant-numeric:tabular-nums}.recipient-axis{display:flex;justify-content:space-between;margin:4px 48px 0 95px;font-size:.73rem;color:var(--muted)}
+    .chart-not-purchased{--stage-color:#64748b}.chart-purchased{--stage-color:#a45d12}.chart-shipped{--stage-color:#17668b}.chart-delivered{--stage-color:#24734d}.chart-wrapped{--stage-color:#a81930}
+    @media(max-width:560px){.recipient-chart{padding:14px}.recipient-row{grid-template-columns:65px minmax(0,1fr) 26px;gap:6px}.recipient-axis{margin-left:71px;margin-right:32px}}
   </style>
 </head>
 <body>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true">❄ Snow: On</button>
   <!-- Shared Crisp SVG Icon Definitions -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -748,20 +786,20 @@
   </svg>
 
   <div class="app">
-    <div class="garland" aria-hidden="true"></div>
+    <div class="garland" aria-hidden="true"><i style="--bulb:#ff5260;--delay:0.0s"></i><i style="--bulb:#ffd36a;--delay:-0.4s"></i><i style="--bulb:#60e5a1;--delay:-0.8s"></i><i style="--bulb:#83d6ff;--delay:-1.2000000000000002s"></i><i style="--bulb:#ff5260;--delay:-1.6s"></i><i style="--bulb:#ffd36a;--delay:-2.0s"></i><i style="--bulb:#60e5a1;--delay:-2.4000000000000004s"></i><i style="--bulb:#83d6ff;--delay:0.0s"></i><i style="--bulb:#ff5260;--delay:-0.4s"></i><i style="--bulb:#ffd36a;--delay:-0.8s"></i><i style="--bulb:#60e5a1;--delay:-1.2000000000000002s"></i><i style="--bulb:#83d6ff;--delay:-1.6s"></i><i style="--bulb:#ff5260;--delay:-2.0s"></i><i style="--bulb:#ffd36a;--delay:-2.4000000000000004s"></i><i style="--bulb:#60e5a1;--delay:0.0s"></i><i style="--bulb:#83d6ff;--delay:-0.4s"></i><i style="--bulb:#ff5260;--delay:-0.8s"></i><i style="--bulb:#ffd36a;--delay:-1.2000000000000002s"></i><i style="--bulb:#60e5a1;--delay:-1.6s"></i><i style="--bulb:#83d6ff;--delay:-2.0s"></i><i style="--bulb:#ff5260;--delay:-2.4000000000000004s"></i><i style="--bulb:#ffd36a;--delay:0.0s"></i><i style="--bulb:#60e5a1;--delay:-0.4s"></i><i style="--bulb:#83d6ff;--delay:-0.8s"></i></div>
 
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark">
-          <svg class="icon icon-lg"><use href="#i-gift"/></svg>
+          <span aria-hidden="true">🎅</span>
         </div>
         <div>
           <div class="brand-kicker">
             <svg class="icon" style="width:12px;height:12px"><use href="#i-snowflake"/></svg>
-            <span>Holiday Season Tracker</span>
+            <span>North Pole • Gift Workshop</span>
           </div>
-          <h1> Christmas Tracking Dashboard </h1>
-          <p>Sequential flow: Purchased → Shipped → Delivered → Wrapped</p>
+          <h1> Christmas Gift Tracker </h1>
+          <p>Making a list, checking it twice! 🎁</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -777,12 +815,13 @@
       </div>
     </header>
 
+    <section class="holiday-progress" aria-label="Christmas gift wrapping progress"><div class="holiday-progress-head"><span>🎁 Ready for Christmas</span><span id="holiday-progress-label">0 of 0 wrapped · 0%</span></div><div class="holiday-meter" role="progressbar" aria-label="Gifts wrapped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="holiday-progress-fill"></span></div></section>
     <section class="kpi-grid" aria-label="Dashboard summary">
       <div class="kpi-card">
         <div class="kpi-top">
           <span>Purchased</span>
           <span class="kpi-pill-icon" style="background:var(--gold-soft);color:var(--gold)">
-            <svg class="icon"><use href="#i-bag"/></svg>
+            <span aria-hidden="true">🛍️</span>
           </span>
         </div>
         <div class="kpi-val" id="kpi-purchased">0</div>
@@ -793,7 +832,7 @@
         <div class="kpi-top">
           <span>Shipped</span>
           <span class="kpi-pill-icon" style="background:var(--sky-soft);color:var(--sky)">
-            <svg class="icon"><use href="#i-truck"/></svg>
+            <span aria-hidden="true">🛷</span>
           </span>
         </div>
         <div class="kpi-val" id="kpi-shipped">0</div>
@@ -804,7 +843,7 @@
         <div class="kpi-top">
           <span>Delivered</span>
           <span class="kpi-pill-icon" style="background:var(--pine-soft);color:var(--pine)">
-            <svg class="icon"><use href="#i-box-check"/></svg>
+            <span aria-hidden="true">📦</span>
           </span>
         </div>
         <div class="kpi-val" id="kpi-delivered">0</div>
@@ -815,30 +854,27 @@
         <div class="kpi-top">
           <span>Wrapped</span>
           <span class="kpi-pill-icon" style="background:var(--plum-soft);color:var(--plum)">
-            <svg class="icon"><use href="#i-sparkles"/></svg>
+            <span aria-hidden="true">🎀</span>
           </span>
         </div>
         <div class="kpi-val" id="kpi-wrapped">0</div>
         <div class="kpi-sub">ready under tree</div>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span>Channels</span>
-          <span class="kpi-pill-icon" style="background:var(--crimson-soft);color:var(--crimson)">
-            <svg class="icon"><use href="#i-globe"/></svg>
-          </span>
-        </div>
-        <div class="kpi-val" id="kpi-channels">0 / 0</div>
-        <div class="kpi-sub">Online / In Store</div>
-      </div>
     </section>
 
+    <section class="recipient-chart" aria-labelledby="recipient-title">
+      <h2 id="recipient-title">🎁 Christmas Gifts by Person</h2>
+      <p class="chart-description">Number of gifts by current status · Mom, Grammy and Matthew</p>
+      <div class="chart-legend" id="recipient-legend"></div>
+      <div id="recipient-bars"></div>
+      <div class="recipient-axis"><span>0</span><span id="recipient-axis-max">1 gift</span></div>
+    </section>
     <main class="workspace">
       <aside class="panel">
         <div class="panel-title">
           <svg class="icon" style="color:var(--crimson)"><use href="#i-plus"/></svg>
-          <span>Add New Gift</span>
+          <span>Add to Santa’s List</span>
         </div>
 
         <form id="gift-form" class="form-stack">
@@ -849,7 +885,15 @@
 
           <div class="field">
             <label for="gift-giver">Person *</label>
-            <input type="text" id="gift-giver" placeholder="e.g., Mom" required />
+            <select id="gift-giver" required>
+              <option value="" disabled selected>Select a person</option>
+              <option value="Mom">Mom</option>
+              <option value="Grammy">Grammy</option>
+              <option value="Matthew">Matthew</option>
+              <option value="Other">Other</option>
+              <option value="M">M</option>
+              <option value="D">D</option>
+            </select>
           </div>
 
           <div class="field">
@@ -877,13 +921,10 @@
             <select id="gift-status">
               <option value="not-purchased">Not Purchased Yet</option>
               <option value="purchased" selected>Purchased</option>
-              <option value="shipped">Shipped (requires Purchased)</option>
-              <option value="delivered">Delivered (requires Shipped)</option>
-              <option value="wrapped">Wrapped (requires Delivered)</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="wrapped">Wrapped</option>
             </select>
-            <div class="seq-hint">
-              Choosing a later stage automatically completes earlier steps in order.
-            </div>
           </div>
 
           <div class="field">
@@ -893,7 +934,7 @@
 
           <button type="submit" class="btn-submit">
             <svg class="icon"><use href="#i-plus"/></svg>
-            Add Gift
+            Add Gift to the List
           </button>
         </form>
       </aside>
@@ -922,9 +963,28 @@
         <div id="gift-feed" class="gift-feed"></div>
       </section>
     </main>
+    <footer class="holiday-footer">✦ &nbsp; Merry Christmas &amp; Happy Gift Giving! &nbsp; ✦</footer>
   </div>
 
   <script>
+
+    // Seasonal decorations, independent of gift storage.
+    const snowLayer = document.getElementById('snow-layer');
+    for (let i = 0; i < 32; i++) {
+      const flake = document.createElement('span');
+      flake.textContent = i % 3 ? '❄' : '•';
+      flake.style.cssText = `--left:${(i * 37.71) % 100}%;--speed:${10 + i % 12}s;--delay:${-i * .81}s;--size:${9 + i % 13}px`;
+      snowLayer.appendChild(flake);
+    }
+    const snowToggle = document.getElementById('snow-toggle');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {document.body.classList.add('snow-off'); snowToggle.hidden = true;}
+    snowToggle.addEventListener('click', () => {
+      const off = document.body.classList.toggle('snow-off');
+      snowToggle.textContent = off ? '❄ Snow: Off' : '❄ Snow: On';
+      snowToggle.setAttribute('aria-pressed', String(!off));
+    });
+
     const STORAGE_KEY = "christmas_gift_dashboard_v6";
 
     // Strict ordered sequence:
@@ -997,19 +1057,34 @@
       const shipped = gifts.filter(g => getStageInfo(g.status).order >= 2).length;
       const delivered = gifts.filter(g => getStageInfo(g.status).order >= 3).length;
       const wrapped = gifts.filter(g => getStageInfo(g.status).order >= 4).length;
-      const online = gifts.filter(g => g.source === "online").length;
-      const store = gifts.filter(g => g.source === "store").length;
 
+      const percent = total ? Math.round(wrapped / total * 100) : 0;
+      document.getElementById("holiday-progress-label").textContent = `${wrapped} of ${total} wrapped · ${percent}%`;
+      document.getElementById("holiday-progress-fill").style.width = `${percent}%`;
+      document.querySelector(".holiday-meter").setAttribute("aria-valuenow", percent);
       document.getElementById("kpi-purchased").textContent = purchased;
       document.getElementById("kpi-purchased-sub").textContent = `of ${total} ${total === 1 ? "gift" : "gifts"}`;
       document.getElementById("kpi-shipped").textContent = shipped;
       document.getElementById("kpi-delivered").textContent = delivered;
       document.getElementById("kpi-wrapped").textContent = wrapped;
-      document.getElementById("kpi-channels").textContent = `${online} / ${store}`;
+    }
+
+    function updateRecipientChart() {
+      const recipients = ["Mom", "Grammy", "Matthew"];
+      const rows = recipients.map(person => ({person, counts: STAGES.map(stage => gifts.filter(g => String(g.giver || "").trim().toLowerCase() === person.toLowerCase() && normalizeStatus(g.status) === stage.key).length)}));
+      const max = Math.max(1, ...rows.map(row => row.counts.reduce((a,b) => a+b,0)));
+      document.getElementById("recipient-legend").innerHTML = STAGES.map(stage => `<span class="chart-${stage.key}"><i></i>${stage.label}</span>`).join("");
+      document.getElementById("recipient-bars").innerHTML = rows.map(row => {
+        const total = row.counts.reduce((a,b) => a+b,0);
+        const description = STAGES.map((stage,i) => `${stage.label}: ${row.counts[i]}`).join(", ");
+        return `<div class="recipient-row"><span>${row.person}</span><div class="recipient-track" role="img" aria-label="${row.person}: ${description}">${row.counts.map((n,i) => n ? `<div class="recipient-segment chart-${STAGES[i].key}" style="width:${n/max*100}%" title="${STAGES[i].label}: ${n}">${n}</div>` : "").join("")}</div><span class="recipient-total">${total}</span></div>`;
+      }).join("");
+      document.getElementById("recipient-axis-max").textContent = `${max} ${max === 1 ? "gift" : "gifts"}`;
     }
 
     function render() {
       updateKPIs();
+      updateRecipientChart();
 
       const q = searchEl.value.trim().toLowerCase();
       const personFilter = filterPersonEl.value;
@@ -1040,7 +1115,7 @@
       });
 
       if (list.length === 0) {
-        feedEl.innerHTML = `<div class="empty">No gifts match your filters. Add a gift on the left to get started.</div>`;
+        feedEl.innerHTML = `<div class="empty">${gifts.length ? "No gifts match your filters." : "Santa’s list is empty! Add your first Christmas gift to get started."}</div>`;
         return;
       }
 
@@ -1070,7 +1145,7 @@
         `).join("");
 
         return `
-          <article class="gift-card">
+          <article class="gift-card ${currentStage.key === "wrapped" ? "is-wrapped" : ""}">
             <div class="gift-header">
               <div>
                 <div class="gift-title-row">
