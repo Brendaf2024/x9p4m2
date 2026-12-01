@@ -393,10 +393,13 @@
     /* Filter Bar */
     .filter-bar {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
+
+    .filter-bar #search-input { grid-column: 1 / -1; }
+    .filter-bar > * { min-width: 0; }
 
     /* Gift Cards */
     .gift-feed {
@@ -701,8 +704,44 @@
     .chart-legend span{display:inline-flex;align-items:center;gap:5px}.chart-legend i{width:11px;height:11px;border-radius:3px;background:var(--stage-color)}
     .recipient-row{display:grid;grid-template-columns:85px minmax(0,1fr) 38px;align-items:center;gap:10px;margin:12px 0;font-size:.9rem;font-weight:800}
     .recipient-track{display:flex;height:32px;background:#eee3ce;border-radius:7px;overflow:hidden}.recipient-segment{display:flex;align-items:center;justify-content:center;color:white;background:var(--stage-color);font-size:.78rem;min-width:0;overflow:hidden;white-space:nowrap;transition:width .25s ease}.recipient-total{text-align:right;font-variant-numeric:tabular-nums}.recipient-axis{display:flex;justify-content:space-between;margin:4px 48px 0 95px;font-size:.73rem;color:var(--muted)}
-    .chart-not-purchased{--stage-color:#64748b}.chart-purchased{--stage-color:#a45d12}.chart-shipped{--stage-color:#17668b}.chart-delivered{--stage-color:#24734d}.chart-wrapped{--stage-color:#a81930}
+    .chart-not-purchased{--stage-color:#64748b}.chart-purchased{--stage-color:#c52338}.chart-shipped{--stage-color:#f5c542}.chart-delivered{--stage-color:#24734d}.chart-wrapped{--stage-color:#df649b}
     @media(max-width:560px){.recipient-chart{padding:14px}.recipient-row{grid-template-columns:65px minmax(0,1fr) 26px;gap:6px}.recipient-axis{margin-left:71px;margin-right:32px}}
+  
+    /* Consistent current-stage palette */
+    .gift-meta:before{content:'Gift: '}.shipping-destination{font-size:.84rem;color:var(--muted);margin-top:5px}
+    .recipient-segment.chart-shipped,.recipient-segment.chart-wrapped{color:#382619}
+    .step-pill.current.stage-purchased,.status-dropdown.status-purchased{color:#a81930;background:#fce5e8;border-color:#c52338}
+    .kpi-card:nth-child(1){border-top-color:#c52338}.kpi-card:nth-child(1) .kpi-pill-icon{color:#a81930!important;background:#fce5e8!important}
+    .gift-card.gift-stage-purchased{border-left-color:#c52338}
+    .step-pill.current.stage-shipped,.status-dropdown.status-shipped{color:#795500;background:#fff3bc;border-color:#f5c542}
+    .kpi-card:nth-child(2){border-top-color:#f5c542}.kpi-card:nth-child(2) .kpi-pill-icon{color:#795500!important;background:#fff3bc!important}
+    .gift-card.gift-stage-shipped{border-left-color:#f5c542}
+    .step-pill.current.stage-delivered,.status-dropdown.status-delivered{color:#176044;background:#e0f1e5;border-color:#24734d}
+    .kpi-card:nth-child(3){border-top-color:#24734d}.kpi-card:nth-child(3) .kpi-pill-icon{color:#176044!important;background:#e0f1e5!important}
+    .gift-card.gift-stage-delivered{border-left-color:#24734d}
+    .step-pill.current.stage-wrapped,.status-dropdown.status-wrapped{color:#a52662;background:#fce1ef;border-color:#df649b}
+    .kpi-card:nth-child(4){border-top-color:#df649b}.kpi-card:nth-child(4) .kpi-pill-icon{color:#a52662!important;background:#fce1ef!important}
+    .gift-card.gift-stage-wrapped{border-left-color:#df649b}
+    .gift-card.gift-stage-not-purchased{border-left-color:#64748b}.gift-card.is-wrapped{background:linear-gradient(120deg,#fffdf5,#fce1ef)}
+  
+    .christmas-heart { display:inline-block; font-size:1.65em; line-height:1; vertical-align:middle; color:#ed5265; background:repeating-linear-gradient(135deg,#e84152 0 7px,#fff3df 7px 10px,#24965b 10px 17px,#fff3df 17px 20px); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 2px #d8ac55); }
+    [hidden]{display:none!important}
+    .workshop-tabs{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+    .workshop-tabs button{padding:11px 22px;border:1px solid #d9b66b;border-radius:12px;background:#fff8e8;color:#173b2d;font-weight:800;font-size:.95rem}
+    .workshop-tabs button[aria-pressed="true"]{background:#a81930;color:white;box-shadow:0 3px 12px #0003}
+    .workshop-notes{background:#fff8e8}.workshop-notes textarea{display:block;width:100%;min-height:340px;resize:vertical;margin:10px 0;padding:16px;border:1px solid #d9b66b;border-radius:12px;background:#fffdf5;color:#173b2d;font:inherit;line-height:1.7}.workshop-notes p{font-size:.82rem;color:#52675b}
+  
+    /* Larger KPI icons anchored to the bottom-right corner */
+    .kpi-card { min-height: 132px; padding: 16px 82px 16px 16px; }
+    .kpi-top { display: block; }
+    .kpi-pill-icon { position: absolute; right: 12px; bottom: 12px; width: 60px; height: 60px; border-radius: 16px; font-size: 38px; line-height: 1; z-index: 1; }
+    .kpi-pill-icon .icon { width: 38px; height: 38px; }
+    .kpi-card::after { display: none; }
+    @media (max-width: 560px) {
+      .kpi-card { min-height: 126px; padding: 12px 58px 12px 12px; }
+      .kpi-pill-icon { width: 44px; height: 44px; right: 8px; bottom: 8px; font-size: 29px; border-radius: 12px; }
+      .kpi-pill-icon .icon { width: 29px; height: 29px; }
+    }
   </style>
 </head>
 <body>
@@ -791,15 +830,15 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark">
-          <span aria-hidden="true">🎅</span>
+          <span aria-hidden="true">🎄</span>
         </div>
         <div>
           <div class="brand-kicker">
             <svg class="icon" style="width:12px;height:12px"><use href="#i-snowflake"/></svg>
-            <span>North Pole • Gift Workshop</span>
+            <span>My Egg’s Gift Workshop</span>
           </div>
           <h1> Christmas Gift Tracker </h1>
-          <p>Making a list, checking it twice! 🎁</p>
+          <p>Dashboard to help my Egg stay organized 🎁</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -815,17 +854,22 @@
       </div>
     </header>
 
+    <nav class="workshop-tabs" aria-label="Workshop views">
+      <button type="button" id="gifts-tab" aria-pressed="true">🎁 Gift Tracker</button>
+      <button type="button" id="notes-tab" aria-pressed="false">📝 Notes</button>
+    </nav>
+    <section id="tracker-view">
     <section class="holiday-progress" aria-label="Christmas gift wrapping progress"><div class="holiday-progress-head"><span>🎁 Ready for Christmas</span><span id="holiday-progress-label">0 of 0 wrapped · 0%</span></div><div class="holiday-meter" role="progressbar" aria-label="Gifts wrapped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="holiday-progress-fill"></span></div></section>
     <section class="kpi-grid" aria-label="Dashboard summary">
       <div class="kpi-card">
         <div class="kpi-top">
-          <span>Purchased</span>
+          <span>Purchased / Total Gifts</span>
           <span class="kpi-pill-icon" style="background:var(--gold-soft);color:var(--gold)">
             <span aria-hidden="true">🛍️</span>
           </span>
         </div>
         <div class="kpi-val" id="kpi-purchased">0</div>
-        <div class="kpi-sub" id="kpi-purchased-sub">of 0 gifts</div>
+        <div class="kpi-sub" id="kpi-purchased-sub">All gifts, including ideas</div>
       </div>
 
       <div class="kpi-card">
@@ -836,7 +880,7 @@
           </span>
         </div>
         <div class="kpi-val" id="kpi-shipped">0</div>
-        <div class="kpi-sub">reached or past shipped</div>
+        <div class="kpi-sub">Currently shipped</div>
       </div>
 
       <div class="kpi-card">
@@ -847,7 +891,7 @@
           </span>
         </div>
         <div class="kpi-val" id="kpi-delivered">0</div>
-        <div class="kpi-sub">arrived &amp; in hand</div>
+        <div class="kpi-sub">Delivered, not yet wrapped</div>
       </div>
 
       <div class="kpi-card">
@@ -879,11 +923,6 @@
 
         <form id="gift-form" class="form-stack">
           <div class="field">
-            <label for="gift-name">Gift Name *</label>
-            <input type="text" id="gift-name" placeholder="e.g., Cozy Plaid Throw Blanket" required />
-          </div>
-
-          <div class="field">
             <label for="gift-giver">Person *</label>
             <select id="gift-giver" required>
               <option value="" disabled selected>Select a person</option>
@@ -891,13 +930,26 @@
               <option value="Grammy">Grammy</option>
               <option value="Matthew">Matthew</option>
               <option value="Other">Other</option>
-              <option value="M">M</option>
+              <option value="Meg">Meg</option>
               <option value="D">D</option>
             </select>
           </div>
 
+          <div class="field" id="from-field" hidden>
+            <label for="gift-from">Who is it from?</label>
+            <select id="gift-from">
+              <option value="">Select sender</option>
+              <option value="Mom">Mom</option>
+              <option value="Grammy">Grammy</option>
+            </select>
+          </div>
           <div class="field">
-            <label>Where Bought</label>
+            <label for="gift-name">Gift Name *</label>
+            <input type="text" id="gift-name" placeholder="e.g., Cozy Plaid Throw Blanket" required />
+          </div>
+
+          <div class="field">
+            <label>Store Type</label>
             <div class="channel-picker">
               <label class="channel-option">
                 <input type="radio" name="source" value="online" checked />
@@ -916,14 +968,27 @@
             </div>
           </div>
 
+          <div class="field" id="store-field" hidden>
+            <label for="gift-store">Store Name</label>
+            <input type="text" id="gift-store" placeholder="e.g., Coach" />
+          </div>
           <div class="field">
-            <label for="gift-status">Sequence Stage</label>
+            <label for="gift-status">Stage</label>
             <select id="gift-status">
-              <option value="not-purchased">Not Purchased Yet</option>
+              <option value="not-purchased">Ideas</option>
               <option value="purchased" selected>Purchased</option>
               <option value="shipped">Shipped</option>
               <option value="delivered">Delivered</option>
               <option value="wrapped">Wrapped</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gift-destination">Shipping Destination</label>
+            <select id="gift-destination">
+              <option value="">Select shipping destination</option>
+              <option value="Our House">Our House</option>
+              <option value="Mom's House">Mom's House</option>
             </select>
           </div>
 
@@ -941,29 +1006,41 @@
 
       <section>
         <div class="filter-bar">
-          <input type="text" id="search-input" placeholder="Search gift or notes..." />
           <select id="filter-person" aria-label="Filter by person">
             <option value="all">All People</option>
+          </select>
+          <select id="filter-stage" aria-label="Filter by status">
+            <option value="all">All Stages</option>
+            <option value="not-purchased">Ideas</option>
+            <option value="purchased">Purchased</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="wrapped">Wrapped</option>
+          </select>
+          <select id="filter-destination" aria-label="Filter by shipping destination">
+            <option value="all">All Destinations</option>
+            <option value="Our House">Our House</option>
+            <option value="Mom's House">Mom's House</option>
           </select>
           <select id="filter-source" aria-label="Filter by source">
             <option value="all">All Sources</option>
             <option value="online">Online Only</option>
             <option value="store">In Store Only</option>
           </select>
-          <select id="filter-stage" aria-label="Filter by status">
-            <option value="all">All Stages</option>
-            <option value="not-purchased">Not Purchased Yet</option>
-            <option value="purchased">At Least Purchased</option>
-            <option value="shipped">At Least Shipped</option>
-            <option value="delivered">At Least Delivered</option>
-            <option value="wrapped">Wrapped</option>
-          </select>
+          <input type="text" id="search-input" placeholder="Search gifts, people, destinations..." />
         </div>
 
         <div id="gift-feed" class="gift-feed"></div>
       </section>
     </main>
-    <footer class="holiday-footer">✦ &nbsp; Merry Christmas &amp; Happy Gift Giving! &nbsp; ✦</footer>
+    </section>
+    <section class="panel workshop-notes" id="notes-view" hidden>
+      <h2 class="panel-title">📝 Egg’s Christmas Notes</h2>
+      <label for="workshop-notes">Ideas, reminders, shopping lists or anything else</label>
+      <textarea id="workshop-notes" placeholder="Write anything here..."></textarea>
+      <p id="notes-saved" role="status">Notes save automatically on this device.</p>
+    </section>
+    <footer class="holiday-footer">Hope this helps Egg! <span class="christmas-heart" role="img" aria-label="Christmas heart">♥</span></footer>
   </div>
 
   <script>
@@ -994,25 +1071,55 @@
     // 3: delivered (requires shipped & purchased)
     // 4: wrapped (requires delivered, shipped & purchased)
     const STAGES = [
-      { key: "not-purchased", label: "Not Purchased", icon: "i-clock", order: 0 },
+      { key: "not-purchased", label: "Ideas", icon: "i-clock", order: 0 },
       { key: "purchased", label: "Purchased", icon: "i-bag", order: 1 },
       { key: "shipped", label: "Shipped", icon: "i-truck", order: 2 },
       { key: "delivered", label: "Delivered", icon: "i-box-check", order: 3 },
       { key: "wrapped", label: "Wrapped", icon: "i-sparkles", order: 4 }
     ];
 
-    let gifts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let gifts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(g => g.giver === "M" ? { ...g, giver: "Meg" } : g);
 
     const form = document.getElementById("gift-form");
     const nameEl = document.getElementById("gift-name");
     const giverEl = document.getElementById("gift-giver");
     const statusEl = document.getElementById("gift-status");
+    const destinationEl = document.getElementById("gift-destination");
     const notesEl = document.getElementById("gift-notes");
 
+    const fromEl = document.getElementById("gift-from");
+    const storeEl = document.getElementById("gift-store");
+    function syncConditionalFields() {
+      const showFrom = ["Meg", "D"].includes(giverEl.value);
+      const showStore = document.querySelector('input[name="source"]:checked')?.value === "store";
+      document.getElementById("from-field").hidden = !showFrom;
+      document.getElementById("store-field").hidden = !showStore;
+      fromEl.disabled = !showFrom;
+      storeEl.disabled = !showStore;
+    }
+    giverEl.addEventListener("change", syncConditionalFields);
+    document.querySelectorAll('input[name="source"]').forEach(el => el.addEventListener("change", syncConditionalFields));
+    syncConditionalFields();
+    const NOTES_KEY = STORAGE_KEY + "_notes";
+    const workshopNotes = document.getElementById("workshop-notes");
+    workshopNotes.value = localStorage.getItem(NOTES_KEY) || "";
+    workshopNotes.addEventListener("input", () => {
+      localStorage.setItem(NOTES_KEY, workshopNotes.value);
+      document.getElementById("notes-saved").textContent = "✓ Notes saved automatically.";
+    });
+    function showNotes(show) {
+      document.getElementById("tracker-view").hidden = show;
+      document.getElementById("notes-view").hidden = !show;
+      document.getElementById("gifts-tab").setAttribute("aria-pressed", String(!show));
+      document.getElementById("notes-tab").setAttribute("aria-pressed", String(show));
+    }
+    document.getElementById("gifts-tab").addEventListener("click", () => showNotes(false));
+    document.getElementById("notes-tab").addEventListener("click", () => showNotes(true));
     const searchEl = document.getElementById("search-input");
     const filterPersonEl = document.getElementById("filter-person");
     const filterSourceEl = document.getElementById("filter-source");
     const filterStageEl = document.getElementById("filter-stage");
+    const filterDestinationEl = document.getElementById("filter-destination");
     const feedEl = document.getElementById("gift-feed");
 
     function getStageInfo(status) {
@@ -1053,31 +1160,32 @@
 
     function updateKPIs() {
       const total = gifts.length;
-      const purchased = gifts.filter(g => getStageInfo(g.status).order >= 1).length;
-      const shipped = gifts.filter(g => getStageInfo(g.status).order >= 2).length;
-      const delivered = gifts.filter(g => getStageInfo(g.status).order >= 3).length;
-      const wrapped = gifts.filter(g => getStageInfo(g.status).order >= 4).length;
+      const purchased = total;
+      const shipped = gifts.filter(g => getStageInfo(g.status).order === 2).length;
+      const delivered = gifts.filter(g => getStageInfo(g.status).order === 3).length;
+      const wrapped = gifts.filter(g => getStageInfo(g.status).order === 4).length;
 
       const percent = total ? Math.round(wrapped / total * 100) : 0;
       document.getElementById("holiday-progress-label").textContent = `${wrapped} of ${total} wrapped · ${percent}%`;
       document.getElementById("holiday-progress-fill").style.width = `${percent}%`;
       document.querySelector(".holiday-meter").setAttribute("aria-valuenow", percent);
       document.getElementById("kpi-purchased").textContent = purchased;
-      document.getElementById("kpi-purchased-sub").textContent = `of ${total} ${total === 1 ? "gift" : "gifts"}`;
+      document.getElementById("kpi-purchased-sub").textContent = "All gifts, including ideas";
       document.getElementById("kpi-shipped").textContent = shipped;
       document.getElementById("kpi-delivered").textContent = delivered;
       document.getElementById("kpi-wrapped").textContent = wrapped;
     }
 
     function updateRecipientChart() {
+      const chartStages = STAGES.filter(stage => stage.order > 0);
       const recipients = ["Mom", "Grammy", "Matthew"];
-      const rows = recipients.map(person => ({person, counts: STAGES.map(stage => gifts.filter(g => String(g.giver || "").trim().toLowerCase() === person.toLowerCase() && normalizeStatus(g.status) === stage.key).length)}));
+      const rows = recipients.map(person => ({person, counts: chartStages.map(stage => gifts.filter(g => String(g.giver || "").trim().toLowerCase() === person.toLowerCase() && normalizeStatus(g.status) === stage.key).length)}));
       const max = Math.max(1, ...rows.map(row => row.counts.reduce((a,b) => a+b,0)));
-      document.getElementById("recipient-legend").innerHTML = STAGES.map(stage => `<span class="chart-${stage.key}"><i></i>${stage.label}</span>`).join("");
+      document.getElementById("recipient-legend").innerHTML = chartStages.map(stage => `<span class="chart-${stage.key}"><i></i>${stage.label}</span>`).join("");
       document.getElementById("recipient-bars").innerHTML = rows.map(row => {
         const total = row.counts.reduce((a,b) => a+b,0);
-        const description = STAGES.map((stage,i) => `${stage.label}: ${row.counts[i]}`).join(", ");
-        return `<div class="recipient-row"><span>${row.person}</span><div class="recipient-track" role="img" aria-label="${row.person}: ${description}">${row.counts.map((n,i) => n ? `<div class="recipient-segment chart-${STAGES[i].key}" style="width:${n/max*100}%" title="${STAGES[i].label}: ${n}">${n}</div>` : "").join("")}</div><span class="recipient-total">${total}</span></div>`;
+        const description = chartStages.map((stage,i) => `${stage.label}: ${row.counts[i]}`).join(", ");
+        return `<div class="recipient-row"><span>${row.person}</span><div class="recipient-track" role="img" aria-label="${row.person}: ${description}">${row.counts.map((n,i) => n ? `<div class="recipient-segment chart-${chartStages[i].key}" style="width:${n/max*100}%" title="${chartStages[i].label}: ${n}">${n}</div>` : "").join("")}</div><span class="recipient-total">${total}</span></div>`;
       }).join("");
       document.getElementById("recipient-axis-max").textContent = `${max} ${max === 1 ? "gift" : "gifts"}`;
     }
@@ -1090,6 +1198,7 @@
       const personFilter = filterPersonEl.value;
       const srcFilter = filterSourceEl.value;
       const stageFilter = filterStageEl.value;
+      const destinationFilter = filterDestinationEl.value;
       const requiredOrder = stageFilter !== "all" && stageFilter !== "not-purchased"
         ? getStageInfo(stageFilter).order
         : null;
@@ -1100,22 +1209,26 @@
           !q ||
           g.name.toLowerCase().includes(q) ||
           g.giver.toLowerCase().includes(q) ||
-          (g.notes && g.notes.toLowerCase().includes(q));
+          (g.notes && g.notes.toLowerCase().includes(q)) ||
+          String(g.destination || "").toLowerCase().includes(q) ||
+          String(g.from || "").toLowerCase().includes(q) ||
+          String(g.storeName || "").toLowerCase().includes(q);
         const matchesPerson = personFilter === "all" || g.giver.trim() === personFilter;
         const matchesSource = srcFilter === "all" || g.source === srcFilter;
 
-        let matchesStage = true;
+        let matchesStage = currentOrder !== 0;
         if (stageFilter === "not-purchased") {
           matchesStage = currentOrder === 0;
         } else if (requiredOrder !== null) {
-          matchesStage = currentOrder >= requiredOrder;
+          matchesStage = currentOrder === requiredOrder;
         }
 
-        return matchesText && matchesPerson && matchesSource && matchesStage;
+        return matchesText && matchesPerson && matchesSource && matchesStage &&
+          (destinationFilter === "all" || g.destination === destinationFilter);
       });
 
       if (list.length === 0) {
-        feedEl.innerHTML = `<div class="empty">${gifts.length ? "No gifts match your filters." : "Santa’s list is empty! Add your first Christmas gift to get started."}</div>`;
+        feedEl.innerHTML = `<div class="empty">${gifts.length ? "No gifts match your filters. Select Ideas in the Stage filter to see gift ideas." : "Santa’s list is empty! Add your first Christmas gift to get started."}</div>`;
         return;
       }
 
@@ -1145,16 +1258,19 @@
         `).join("");
 
         return `
-          <article class="gift-card ${currentStage.key === "wrapped" ? "is-wrapped" : ""}">
+          <article class="gift-card gift-stage-${currentStage.key} ${currentStage.key === "wrapped" ? "is-wrapped" : ""}">
             <div class="gift-header">
               <div>
                 <div class="gift-title-row">
-                  <h3 class="gift-name">${esc(g.name)}</h3>
+                  <h3 class="gift-name">${esc(g.giver)}</h3>
                   ${sourceBadge}
                 </div>
                 <div class="gift-meta">
-                  <strong>${esc(g.giver)}</strong>
+                  <strong>${esc(g.name)}</strong>
                 </div>
+                ${g.from ? `<div class="shipping-destination">From: ${esc(g.from)}</div>` : ""}
+                ${g.storeName ? `<div class="shipping-destination">Store: ${esc(g.storeName)}</div>` : ""}
+                ${g.destination ? `<div class="shipping-destination">📍 Ships to: ${esc(g.destination)}</div>` : ""}
                 ${g.notes ? `<div class="gift-notes">${esc(g.notes)}</div>` : ""}
               </div>
 
@@ -1202,13 +1318,20 @@
         name: nameEl.value.trim(),
         giver: giverEl.value.trim(),
         source: chosenSource,
+        from: ["Meg", "D"].includes(giverEl.value) ? fromEl.value.trim() : "",
+        storeName: chosenSource === "store" ? storeEl.value.trim() : "",
         status: normalizeStatus(statusEl.value),
+        destination: destinationEl.value.trim(),
         notes: notesEl.value.trim()
       });
       save();
       nameEl.value = "";
       giverEl.value = "";
+      fromEl.value = "";
+      storeEl.value = "";
+      syncConditionalFields();
       notesEl.value = "";
+      destinationEl.value = "";
       statusEl.value = "purchased";
       nameEl.focus();
     });
@@ -1229,9 +1352,10 @@
     filterPersonEl.addEventListener("change", render);
     filterSourceEl.addEventListener("change", render);
     filterStageEl.addEventListener("change", render);
+    filterDestinationEl.addEventListener("change", render);
 
     document.getElementById("export-btn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(gifts, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ gifts, notes: workshopNotes.value }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1249,11 +1373,17 @@
       reader.onload = ev => {
         try {
           const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data)) {
-            gifts = data.map(item => ({
+          const importedGifts = Array.isArray(data) ? data : data?.gifts;
+          if (Array.isArray(importedGifts)) {
+            gifts = importedGifts.map(item => ({
               ...item,
+              giver: item.giver === "M" ? "Meg" : item.giver,
               status: normalizeStatus(item.status)
             }));
+            if (!Array.isArray(data) && typeof data.notes === "string") {
+              workshopNotes.value = data.notes;
+              localStorage.setItem(NOTES_KEY, data.notes);
+            }
             save();
           } else {
             alert("Invalid backup format.");
