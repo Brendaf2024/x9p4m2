@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festive Gift Tracker</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #fbf9f6;
+      --pine: #163a2c;
+      --pine-mid: #235340;
+      --berry: #9e2a2b;
+      --berry-light: #fdf1f1;
+      --gold: #c69214;
+      --gold-light: #fcf6e6;
+      --ink: #1f2421;
+      --muted: #646e68;
+      --border: #e4ddd3;
+      --shadow: 0 10px 25px -10px rgba(22, 58, 44, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    /* Holiday Garland Top Accent */
+    .garland-bar {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--pine) 0 28px,
+        var(--gold) 28px 36px,
+        var(--berry) 36px 64px,
+        var(--gold) 64px 72px
+      );
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--pine) 0%, var(--pine-mid) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "✦  ❄  ✦  ❄  ✦";
+      position: absolute;
+      right: 22px;
+      bottom: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 6px;
+      color: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .brand h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1a1505;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--berry);
+      color: #fff;
+      width: 100%;
+      padding: 12px;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary:hover {
+      background: #872223;
+    }
+
+    /* Bento KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--pine);
+    }
+
+    .kpi-card.berry { border-top-color: var(--berry); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.pine-mid { border-top-color: var(--pine-mid); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Bento Layout */
+    .bento-main {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      color: var(--pine);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--surface-soft);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--pine);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(22, 58, 44, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Filters Bar */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--surface-soft);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    /* Gift Cards List */
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gift-item {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      background: var(--surface);
+      transition: border-color 0.15s ease;
+    }
+
+    .gift-item.is-wrapped {
+      background: #f5faf7;
+      border-color: #c5ded0;
+    }
+
+    .gift-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gift-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #7c5805;
+    }
+
+    .badge.person {
+      background: var(--berry-light);
+      color: var(--berry);
+    }
+
+    .badge.price {
+      background: #edf4f0;
+      color: var(--pine);
+    }
+
+    .gift-notes {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Sequential 4-Stage Pipeline Controls */
+    .pipeline-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stage-btn.done {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+
+    .stage-btn.done.wrapped-stage {
+      background: var(--berry);
+      border-color: var(--berry);
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-select {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+      width: auto;
+      font-weight: 600;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: 1px solid #eccbcb;
+      color: var(--berry);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: var(--berry-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--pine);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 880px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bento-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .brand h1 {
+        font-size: 1.38rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="garland-bar"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🎄 Festive Gift Dashboard</h1>
+        <p>Track purchases, shipping, deliveries &amp; wrapping in one place</p>
+      </div>
+      <div class="backup-actions">
+        <button class="btn btn-gold" id="exportBtn" type="button">⬇ Export JSON</button>
+        <button class="btn btn-ghost-light" id="importBtn" type="button">⬆ Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Gifts</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiFilteredNote">Across all recipients</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Total Budget</div>
+        <div class="kpi-value" id="kpiSpend">$0.00</div>
+        <div class="kpi-sub">Tracked gift spend</div>
+      </div>
+      <div class="kpi-card pine-mid">
+        <div class="kpi-label">Delivered</div>
+        <div class="kpi-value" id="kpiDelivered">0</div>
+        <div class="kpi-sub">Arrived &amp; ready to wrap</div>
+      </div>
+      <div class="kpi-card berry">
+        <div class="kpi-label">Wrapped</div>
+        <div class="kpi-value" id="kpiWrapped">0</div>
+        <div class="kpi-sub" id="kpiWrappedPct">0% complete</div>
+      </div>
+    </section>
+
+    <!-- Main Bento Grid -->
+    <main class="bento-main">
+      <!-- Add Gift Form -->
+      <section class="card">
+        <h2>🎁 Add New Gift</h2>
+        <form id="giftForm">
+          <div class="form-group">
+            <label for="giftName">Gift Item *</label>
+            <input type="text" id="giftName" placeholder="e.g., Cashmere Scarf" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="recipient">Recipient *</label>
+              <input type="text" id="recipient" list="recipientSuggestions" placeholder="e.g., Mom" required />
+              <datalist id="recipientSuggestions">
+                <option value="Mom"></option>
+                <option value="Dad"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="price">Price ($)</label>
+              <input type="number" id="price" step="0.01" min="0" placeholder="0.00" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="source">Store / Source</label>
+              <input type="text" id="source" placeholder="e.g., Amazon, Target" />
+            </div>
+            <div class="form-group">
+              <label for="stage">Current Stage</label>
+              <select id="stage">
+                <option value="1">1. Purchased</option>
+                <option value="2">2. Shipped</option>
+                <option value="3">3. Delivered</option>
+                <option value="4">4. Wrapped</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes (size, hiding spot, etc.)</label>
+            <textarea id="notes" rows="2" placeholder="Optional details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">+ Add Gift to Tracker</button>
+        </form>
+      </section>
+
+      <!-- Gift List & Filters -->
+      <section class="card">
+        <h2>
+          <span>📋 Gift Pipeline</span>
+          <span id="visibleCount" style="font-size:0.85rem;color:var(--muted);font-weight:600;">0 shown</span>
+        </h2>
+
+        <div class="filters-bar">
+          <div>
+            <label for="filterPerson">Person</label>
+            <select id="filterPerson">
+              <option value="Mom" selected>Mom</option>
+              <option value="ALL">All People</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterSource">Store / Source</label>
+            <select id="filterSource">
+              <option value="ALL">All Sources</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterStatus">Stage</label>
+            <select id="filterStatus">
+              <option value="ALL">All Stages</option>
+              <option value="1">Purchased</option>
+              <option value="2">Shipped</option>
+              <option value="3">Delivered</option>
+              <option value="4">Wrapped</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="giftList" class="gift-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "festive_gift_tracker_v1";
+    const STAGES = [
+      { id: 1, label: "Purchased" },
+      { id: 2, label: "Shipped" },
+      { id: 3, label: "Delivered" },
+      { id: 4, label: "Wrapped" }
+    ];
+
+    let gifts = loadGifts();
+
+    function loadGifts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveGifts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Sequential pipeline toggle: clicking stage N sets stage to N,
+    // or if clicking the currently active highest stage N, steps back to N-1 (min 1)
+    function setGiftStage(id, targetStage) {
+      gifts = gifts.map((g) => {
+        if (g.id !== id) return g;
+        const nextStage = Number(targetStage);
+        return { ...g, stage: Math.min(4, Math.max(1, nextStage)) };
+      });
+      saveGifts();
+    }
+
+    function toggleStagePill(id, clickedStage) {
+      const gift = gifts.find((g) => g.id === id);
+      if (!gift) return;
+      const newStage = gift.stage === clickedStage && clickedStage > 1
+        ? clickedStage - 1
+        : clickedStage;
+      setGiftStage(id, newStage);
+    }
+
+    function deleteGift(id) {
+      gifts = gifts.filter((g) => g.id !== id);
+      saveGifts();
+      showToast("Gift removed");
+    }
+
+    function updateFilterOptions() {
+      const personSelect = document.getElementById("filterPerson");
+      const sourceSelect = document.getElementById("filterSource");
+      const currentPerson = personSelect.value || "Mom";
+      const currentSource = sourceSelect.value || "ALL";
+
+      const peopleSet = new Set(["Mom"]);
+      const sourcesSet = new Set();
+
+      gifts.forEach((g) => {
+        if (g.recipient && g.recipient.trim()) peopleSet.add(g.recipient.trim());
+        if (g.source && g.source.trim()) sourcesSet.add(g.source.trim());
+      });
+
+      const sortedPeople = Array.from(peopleSet).sort((a, b) => a.localeCompare(b));
+      personSelect.innerHTML =
+        sortedPeople.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("") +
+        `<option value="ALL">All People</option>`;
+
+      personSelect.value = sortedPeople.includes(currentPerson) || currentPerson === "ALL"
+        ? currentPerson
+        : "Mom";
+
+      const sortedSources = Array.from(sourcesSet).sort((a, b) => a.localeCompare(b));
+      sourceSelect.innerHTML =
+        `<option value="ALL">All Sources</option>` +
+        sortedSources.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+      sourceSelect.value = sortedSources.includes(currentSource) ? currentSource : "ALL";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderKPIs() {
+      const total = gifts.length;
+      const spend = gifts.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+      const delivered = gifts.filter((g) => g.stage >= 3).length;
+      const wrapped = gifts.filter((g) => g.stage === 4).length;
+      const pct = total ? Math.round((wrapped / total) * 100) : 0;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiSpend").textContent = `$${spend.toFixed(2)}`;
+      document.getElementById("kpiDelivered").textContent = delivered;
+      document.getElementById("kpiWrapped").textContent = wrapped;
+      document.getElementById("kpiWrappedPct").textContent = `${pct}% complete`;
+    }
+
+    function renderGiftList() {
+      const listEl = document.getElementById("giftList");
+      const personFilter = document.getElementById("filterPerson").value;
+      const sourceFilter = document.getElementById("filterSource").value;
+      const statusFilter = document.getElementById("filterStatus").value;
+
+      const filtered = gifts.filter((g) => {
+        const matchPerson = personFilter === "ALL" || g.recipient.toLowerCase() === personFilter.toLowerCase();
+        const matchSource = sourceFilter === "ALL" || (g.source || "").toLowerCase() === sourceFilter.toLowerCase();
+        const matchStatus = statusFilter === "ALL" || String(g.stage) === statusFilter;
+        return matchPerson && matchSource && matchStatus;
+      });
+
+      document.getElementById("visibleCount").textContent = `${filtered.length} shown`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <strong>No gifts match this filter yet.</strong>
+            <p style="margin-top:6px;font-size:0.88rem;">Add a gift on the left or switch Person to <b>All People</b>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((g) => {
+          const isWrapped = g.stage === 4;
+          const pillsHtml = STAGES.map((st) => {
+            const done = g.stage >= st.id;
+            const wrappedClass = done && st.id === 4 ? "wrapped-stage" : "";
+            return `
+              <button
+                type="button"
+                class="stage-btn ${done ? "done" : ""} ${wrappedClass}"
+                onclick="toggleStagePill('${g.id}', ${st.id})"
+                title="Set sequential progress to ${st.label}"
+              >
+                ${done ? "✓" : "○"} ${st.label}
+              </button>
+            `;
+          }).join("");
+
+          const selectOptions = STAGES.map(
+            (st) => `<option value="${st.id}" ${g.stage === st.id ? "selected" : ""}>${st.id}. ${st.label}</option>`
+          ).join("");
+
+          return `
+            <article class="gift-item ${isWrapped ? "is-wrapped" : ""}">
+              <div class="gift-top">
+                <div>
+                  <div class="gift-title">${escapeHtml(g.name)}</div>
+                  <div class="badges">
+                    <span class="badge person">For: ${escapeHtml(g.recipient)}</span>
+                    ${g.source ? `<span class="badge">${escapeHtml(g.source)}</span>` : ""}
+                    ${Number(g.price) > 0 ? `<span class="badge price">$${Number(g.price).toFixed(2)}</span>` : ""}
+                  </div>
+                </div>
+                <div class="item-controls">
+                  <select class="stage-select" aria-label="Gift status" onchange="setGiftStage('${g.id}', this.value)">
+                    ${selectOptions}
+                  </select>
+                  <button type="button" class="delete-btn" onclick="deleteGift('${g.id}')">Delete</button>
+                </div>
+              </div>
+              ${g.notes ? `<div class="gift-notes">📝 ${escapeHtml(g.notes)}</div>` : ""}
+              <div class="pipeline-wrap">
+                <div class="stage-pills">${pillsHtml}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      updateFilterOptions();
+      renderKPIs();
+      renderGiftList();
+    }
+
+    // Add Gift Submit
+    document.getElementById("giftForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("giftName").value.trim();
+      const recipient = document.getElementById("recipient").value.trim();
+      const price = parseFloat(document.getElementById("price").value) || 0;
+      const source = document.getElementById("source").value.trim();
+      const stage = parseInt(document.getElementById("stage").value, 10) || 1;
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!name || !recipient) return;
+
+      gifts.unshift({
+        id: "gift_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        recipient,
+        price,
+        source,
+        stage,
+        notes
+      });
+
+      e.target.reset();
+      document.getElementById("stage").value = "1";
+      saveGifts();
+      showToast(`Added "${name}" for ${recipient}`);
+    });
+
+    // Filter listeners
+    ["filterPerson", "filterSource", "filterStatus"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", renderGiftList);
+    });
+
+    // Export JSON
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(gifts, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gift-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded");
+    });
+
+    // Import JSON
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (!Array.isArray(imported)) throw new Error("Invalid format");
+          gifts = imported.map((item) => ({
+            id: item.id || "gift_" + Math.random().toString(36).slice(2, 9),
+            name: String(item.name || "Untitled Gift"),
+            recipient: String(item.recipient || "Mom"),
+            price: Number(item.price) || 0,
+            source: String(item.source || ""),
+            stage: Math.min(4, Math.max(1, Number(item.stage) || 1)),
+            notes: String(item.notes || "")
+          }));
+          saveGifts();
+          showToast(`Imported ${gifts.length} gift(s)`);
+        } catch (err) {
+          showToast("Could not read JSON file");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
