@@ -863,13 +863,13 @@
     <section class="kpi-grid" aria-label="Dashboard summary">
       <div class="kpi-card">
         <div class="kpi-top">
-          <span>Purchased / Total Gifts</span>
+          <span>Purchased</span>
           <span class="kpi-pill-icon" style="background:var(--gold-soft);color:var(--gold)">
             <span aria-hidden="true">🛍️</span>
           </span>
         </div>
         <div class="kpi-val" id="kpi-purchased">0</div>
-        <div class="kpi-sub" id="kpi-purchased-sub">All gifts, including ideas</div>
+
       </div>
 
       <div class="kpi-card">
@@ -880,7 +880,7 @@
           </span>
         </div>
         <div class="kpi-val" id="kpi-shipped">0</div>
-        <div class="kpi-sub">Currently shipped</div>
+
       </div>
 
       <div class="kpi-card">
@@ -891,7 +891,7 @@
           </span>
         </div>
         <div class="kpi-val" id="kpi-delivered">0</div>
-        <div class="kpi-sub">Delivered, not yet wrapped</div>
+
       </div>
 
       <div class="kpi-card">
@@ -902,14 +902,14 @@
           </span>
         </div>
         <div class="kpi-val" id="kpi-wrapped">0</div>
-        <div class="kpi-sub">ready under tree</div>
+
       </div>
 
     </section>
 
     <section class="recipient-chart" aria-labelledby="recipient-title">
       <h2 id="recipient-title">🎁 Christmas Gifts by Person</h2>
-      <p class="chart-description">Number of gifts by current status · Mom, Grammy and Matthew</p>
+
       <div class="chart-legend" id="recipient-legend"></div>
       <div id="recipient-bars"></div>
       <div class="recipient-axis"><span>0</span><span id="recipient-axis-max">1 gift</span></div>
@@ -993,7 +993,7 @@
           </div>
 
           <div class="field">
-            <label for="gift-notes">Notes (tracking #, store, size)</label>
+            <label for="gift-notes">Notes</label>
             <input type="text" id="gift-notes" placeholder="Optional details..." />
           </div>
 
@@ -1159,18 +1159,19 @@
     }
 
     function updateKPIs() {
-      const total = gifts.length;
-      const purchased = total;
+      const purchasedGifts = gifts.filter(g => getStageInfo(g.status).order > 0);
+      const purchased = purchasedGifts.length;
       const shipped = gifts.filter(g => getStageInfo(g.status).order === 2).length;
       const delivered = gifts.filter(g => getStageInfo(g.status).order === 3).length;
       const wrapped = gifts.filter(g => getStageInfo(g.status).order === 4).length;
 
-      const percent = total ? Math.round(wrapped / total * 100) : 0;
-      document.getElementById("holiday-progress-label").textContent = `${wrapped} of ${total} wrapped · ${percent}%`;
+      const wrappedForChristmas = purchasedGifts.filter(g => g.status === "wrapped").length;
+      const percent = purchased ? Math.round(wrappedForChristmas / purchased * 100) : 0;
+      document.getElementById("holiday-progress-label").textContent = `${wrappedForChristmas} of ${purchased} wrapped · ${percent}%`;
       document.getElementById("holiday-progress-fill").style.width = `${percent}%`;
       document.querySelector(".holiday-meter").setAttribute("aria-valuenow", percent);
       document.getElementById("kpi-purchased").textContent = purchased;
-      document.getElementById("kpi-purchased-sub").textContent = "All gifts, including ideas";
+
       document.getElementById("kpi-shipped").textContent = shipped;
       document.getElementById("kpi-delivered").textContent = delivered;
       document.getElementById("kpi-wrapped").textContent = wrapped;
@@ -1225,6 +1226,15 @@
 
         return matchesText && matchesPerson && matchesSource && matchesStage &&
           (destinationFilter === "all" || g.destination === destinationFilter);
+      }).sort((a, b) => {
+        const stageDiff = getStageInfo(a.status).order - getStageInfo(b.status).order;
+        if (stageDiff !== 0) return stageDiff;
+        const peopleOrder = ["mom", "grammy", "matthew", "other", "meg", "d"];
+        const rank = person => {
+          const index = peopleOrder.indexOf(String(person || "").trim().toLowerCase());
+          return index === -1 ? peopleOrder.length : index;
+        };
+        return rank(a.giver) - rank(b.giver);
       });
 
       if (list.length === 0) {
