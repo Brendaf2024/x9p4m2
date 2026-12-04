@@ -739,7 +739,7 @@
     #love-view .love-stars{color:#95600c;letter-spacing:.5em;font-size:1.2rem}
     @keyframes love-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
     .workshop-tabs button[aria-pressed="true"]{background:#a81930;color:white;box-shadow:0 3px 12px #0003}
-    .workshop-notes{background:#fff8e8}.workshop-notes textarea{display:block;width:100%;min-height:340px;resize:vertical;margin:10px 0;padding:16px;border:1px solid #d9b66b;border-radius:12px;background:#fffdf5;color:#173b2d;font:inherit;line-height:1.7}.workshop-notes p{font-size:.82rem;color:#52675b}
+    .workshop-notes{background:#fff8e8}.workshop-notes textarea{display:block;width:100%;min-height:clamp(520px,70vh,900px);resize:vertical;margin:10px 0;padding:16px;border:1px solid #d9b66b;border-radius:12px;background:#fffdf5;color:#173b2d;font:inherit;line-height:1.7}.workshop-notes p{font-size:.82rem;color:#52675b}
   
     /* Larger KPI icons anchored to the bottom-right corner */
     .kpi-card { min-height: 132px; padding: 16px 82px 16px 16px; }
@@ -822,7 +822,8 @@
 .kpi-card:nth-child(1){border-top-color:#f5c542}.kpi-card:nth-child(2){border-top-color:#c52338}
 .kpi-card:nth-child(1) .kpi-pill-icon{color:#795500!important;background:#fff3bc!important}
 .kpi-card:nth-child(2) .kpi-pill-icon{color:#a81930!important;background:#fce5e8!important}
-</style>
+    .filter-bar { scroll-margin-top: 16px; }
+  </style>
 </head>
 <body>
   <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
@@ -994,7 +995,6 @@
 
       <div class="chart-legend" id="recipient-legend"></div>
       <div id="recipient-bars"></div>
-      <div class="recipient-axis"><span>0</span><span id="recipient-axis-max">1 gift</span></div>
     </section>
     <main class="workspace">
       <aside class="panel">
@@ -1373,9 +1373,8 @@
       document.getElementById("recipient-bars").innerHTML = rows.map(row => {
         const total = row.counts.reduce((a,b) => a+b,0);
         const description = chartStages.map((stage,i) => `${stage.label}: ${row.counts[i]}`).join(", ");
-        return `<div class="recipient-row"><span>${row.person}</span><div class="recipient-track" role="img" aria-label="${row.person}: ${description}">${row.counts.map((n,i) => n ? `<div class="recipient-segment chart-${chartStages[i].key}" style="width:${n/max*100}%" title="${chartStages[i].label}: ${n}">${n}</div>` : "").join("")}</div><span class="recipient-total">${total}</span></div>`;
+        return `<div class="recipient-row"><span>${row.person}</span><div class="recipient-track" role="img" aria-label="${row.person}: ${description}">${row.counts.map((n,i) => n ? `<div class="recipient-segment chart-${chartStages[i].key}" style="width:${n/max*100}%" title="${chartStages[i].label}: ${n}"></div>` : "").join("")}</div><span class="recipient-total">${total}</span></div>`;
       }).join("");
-      document.getElementById("recipient-axis-max").textContent = `${max} ${max === 1 ? "gift" : "gifts"}`;
     }
 
     function render() {
@@ -1620,6 +1619,7 @@
       const toggleStage = () => {
         filterStageEl.value = filterStageEl.value === card.dataset.stage ? 'all' : card.dataset.stage;
         render();
+        document.querySelector('.filter-bar').scrollIntoView({block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       };
       card.addEventListener('click', toggleStage);
       card.addEventListener('keydown', event => {
